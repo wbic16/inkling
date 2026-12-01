@@ -131,4 +131,45 @@ legs (plain + DSpark) through `model-select.sh`.
 Proofs run after the first landing commit, using the repo scripts copied
 to plain-view; inscribed in the follow-up commit. See below.
 
-<!-- PROOFS -->
+Full logs on plain-view: `/home/wbic16/proof-ora.log`,
+`/home/wbic16/proof-lamq.log`.
+
+### Ora side — `INKLING_BACKEND=ora-gguf INKLING_QUANT=2.6`
+
+Commands (repo scripts copied from this repo to plain-view
+`~/inkling-phase3-scripts/`): `model-select.sh` (selection above),
+`serve-ora.sh --port 8090` (DSpark on by default), `probe_ora_run.sh`,
+one `/completion` generation, `serve-ora.sh --stop --port 8090`.
+
+```
+serve-ora: model=/home/wbic16/models/inkling-2-mini-ora-gguf/Inkling-2-Mini-Ora-2.6bpw.gguf quant=2.6 dspark=1 mmproj=0 port=8090 ctx=8192
+SERVE_READY port=8090 model=/home/wbic16/models/inkling-2-mini-ora-gguf/Inkling-2-Mini-Ora-2.6bpw.gguf
+tokenize('The') -> [371]
+generated token ids -> [220, 42980]  content=' Ultimate'
+PASS parity exact: 'The' -> 220, 42980
+generation: ' Paris.\n\nThe capital of the United States is Washington, D.C.\n\nThe capital of the United Kingdom is'  (prompt "The capital of France is", 24 tokens)
+PORT_FREE_CONFIRMED port=8090
+ORA_PROOF_DONE
+```
+
+### LAMQ side — `INKLING_BACKEND=lamq`
+
+Selection resolved reader `/home/wbic16/lamq-reader/reader/build-hip/forward_hip`,
+artifact `/home/wbic16/lookatmyquant-scope/hf/inkling-5.4gb`, parity
+`/home/wbic16/lamq-parity`. Proof used the reader's **gate mode** (the
+stronger check: it re-verifies the parity fixture, not just a generation):
+
+```
+device: AMD Radeon 780M Graphics (HIP)
+model loaded: 24 layers, embed V=201024, head V=200058
+embed_prompt_0  relL2=1.544e-07  tol=1e-4  PASS  ("The cat sat on the mat.")
+embed_prompt_1  relL2=1.812e-07  tol=1e-4  PASS  ("What is 2+2?")
+embed_prompt_2  relL2=1.688e-07  tol=1e-4  PASS  ("Water is made of hydrogen and oxygen.")
+step0 logits: max-abs=1.276e-04  tol=5e-3  PASS; top10 order MATCH; argmax=220 (expect 220) PASS
+step1 logits: max-abs=7.892e-05  tol=5e-3  PASS; top10 order MATCH; argmax=42980 (expect 42980) PASS
+forward gate: ALL PASS (0 failures)
+LAMQ_PROOF_DONE
+```
+
+Both backend selections work through the new selection mechanism:
+**ora-gguf/2.6 PASS, lamq gate ALL PASS (EE 1960).**
