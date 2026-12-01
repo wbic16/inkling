@@ -24,3 +24,20 @@ each item remains under its upstream terms.
   tooling (imports `gguf`, `.base`), staged during the applicability recon
   for GGUF census/conversion reference. Kept for reference; the fleet
   runtime is llama.cpp itself, not this file.
+
+## Inkling-2-Mini-Ora-GGUF — Ora Computing
+
+- Upstream: Hugging Face `oracomputing/Inkling-2-Mini-Ora-GGUF`, pinned
+  at revision `bb3f8842fbaa865e000796de404d737b604b2728`.
+- License: Apache-2.0; the Ora NOTICE is retained on redistribution.
+  Base model `thinkingmachines/Inkling-2-Mini` is Apache-2.0 plus the
+  Thinking Machines acceptable-use policy.
+- Contents (artifacts live on plain-view, not in this repo; hashes and
+  sizes in `README.md` / `ORA-SWITCH.md`): two main GGUFs (2.6bpw,
+  2.4bpw, arch `inkling2_loop`), the DSpark drafter
+  (`dspark-Inkling-2-Mini-Q8_0.gguf`, arch `dflash`), and the vision
+  projector (`mmproj-Inkling-2-Mini-BF16.gguf`). Fetch + verify with
+  `scripts/run-fetch-ora.sh`.
+- Tensor lineage is partly from Unsloth rev `8078d149…` per Ora's own
+  README — that is Ora's claim, recorded as such, not independently
+  verified here.

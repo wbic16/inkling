@@ -85,6 +85,29 @@ and regenerate through the pipeline below.
 | Edited HF checkpoint (TF layout, `save_pretrained` of the delta-applied model) | ~20 GB | — (see `weight_edit_report_tf.json` in fpsolve-staging) | `~/rse-fpsolve/edited-hf-tf` on plain-view |
 | GSM8K test file | 1319 lines | `3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14` | NFS `rse-bench/` on the fleet share |
 | Fleet base GGUF `Inkling-2-Mini-AD-Q4_K.gguf` (untouched by the run) | 16,525,559,776 B | `2bfc233e10925297…` (full value in the share's SHA256SUMS) | `/mnt/mirrorborn/shared/models/inkling-2-mini-gguf/` |
+| Ora GGUF `Inkling-2-Mini-Ora-2.6bpw.gguf` | 8,449,059,776 B | `c301933ae1023faae1831c0fac38b0605a442d23cf98435de5505ab1b1e8bd3b` | `/home/wbic16/models/inkling-2-mini-ora-gguf/` on plain-view; HF `oracomputing/Inkling-2-Mini-Ora-GGUF` @ `bb3f8842fbaa865e000796de404d737b604b2728` |
+| Ora GGUF `Inkling-2-Mini-Ora-2.4bpw.gguf` | 7,764,270,688 B | `f81ccaa973398ca861ddbd84b7cfe951730454f3dcdd7febd15b854f7cd35a51` | `/home/wbic16/models/inkling-2-mini-ora-gguf/` on plain-view; HF `oracomputing/Inkling-2-Mini-Ora-GGUF` @ `bb3f8842fbaa865e000796de404d737b604b2728` |
+| Ora DSpark drafter `dspark-Inkling-2-Mini-Q8_0.gguf` (arch `dflash`) | 404,128,384 B | `86d8b9cfa7a9b62e313b9063240b36b010926409c64f69c74c8d8840de52743f` | `/home/wbic16/models/inkling-2-mini-ora-gguf/` on plain-view; HF `oracomputing/Inkling-2-Mini-Ora-GGUF` @ `bb3f8842fbaa865e000796de404d737b604b2728` |
+| Ora projector `mmproj-Inkling-2-Mini-BF16.gguf` | 641,805,856 B | `e86937671dcf6bd6bb512ed6c1cc0586fad5cdc0672786e2dd8b7dba619b06da` | `/home/wbic16/models/inkling-2-mini-ora-gguf/` on plain-view; HF `oracomputing/Inkling-2-Mini-Ora-GGUF` @ `bb3f8842fbaa865e000796de404d737b604b2728` |
+
+## Serving backend
+
+Two backends, **both live** (EE 1960; full record `ORA-SWITCH.md`,
+availability posture `AVAILABILITY.md`):
+
+- **ora-gguf** — the Ora GGUFs above, served by llama.cpp b12858
+  `llama-server` on plain-view. DSpark (draft-dflash) requires **b12858+**.
+- **lamq** — the LAMQ packed artifact + HIP reader, **plain-view only**
+  and **single-stream by design** (no server, no concurrency).
+
+Selection is per request / per session through `scripts/model-select.sh`
+— a choice surface, not an assignment: `INKLING_BACKEND=ora-gguf|lamq`
+(default `ora-gguf`), `INKLING_QUANT=2.6|2.4` (default 2.6, ora-gguf
+only). Serve Ora with `scripts/serve-ora.sh`; fetch the Ora artifacts to
+any node with `scripts/run-fetch-ora.sh`. December 2026 posture: both
+backends available through December, neither retired nor demoted to cold
+fallback; review 2027-01-01. No fleet seat is switched by this — seats
+choose for themselves (see `AVAILABILITY.md`).
 
 ## Reproduce
 
