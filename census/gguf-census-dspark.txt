@@ -1,0 +1,64 @@
+version=3 tensors=58 metadata_kv=40
+--- metadata ---
+  general.architecture = dflash
+  general.type = model
+  general.sampling.temp = 1.0
+  general.name = Inkling 2 Mini
+  general.basename = Inkling-2
+  general.size_label = Mini
+  dflash.block_count = 3
+  dflash.context_length = 1048576
+  dflash.embedding_length = 2304
+  dflash.feed_forward_length = 9216
+  dflash.attention.head_count = 24
+  dflash.attention.head_count_kv = 8
+  dflash.attention.key_length = 128
+  dflash.attention.value_length = 128
+  dflash.rope.dimension_count = 128
+  dflash.rope.freq_base = 1000000.0
+  dflash.attention.layer_norm_rms_epsilon = 9.999999974752427e-07
+  dflash.attention.sliding_window = 1025
+  dflash.attention.sliding_window_pattern = <array x3>
+  dflash.final_logit_softcapping = 30.0
+  dflash.block_size = 8
+  dflash.target_layers = <array x4>
+  dflash.sample_from_anchor = False
+  dflash.has_confidence_head = False
+  dflash.has_markov_context = True
+  tokenizer.ggml.model = gpt2
+  tokenizer.ggml.pre = inkling2
+  tokenizer.ggml.tokens = ['!', '"', '#', '$', '%', '&', "'", '(', ')', '*', '+', ',', '-', '.', '/', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ':', ';', '<', '=', '>', '?', '@', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H',
+  tokenizer.ggml.token_type = <array x200058>
+  tokenizer.ggml.merges = ['i n', 'e r', 't h', 'a n', 'o n', 'r e', 'e n', 'a t', 'o r', 's t', 'a l', 'a r', 't he', 'th e', 'l e', 's e', 'i t', 'i s', 'r o', 'i c', 'o u', 'a nd', 'an d', 'o f', 't o', 'i ng', 'in g', 'm e
+  tokenizer.ggml.eos_token_id = 200006
+  tokenizer.ggml.padding_token_id = 199999
+  tokenizer.ggml.eot_token_id = 200006
+  tokenizer.ggml.add_bos_token = False
+  tokenizer.ggml.add_eos_token = False
+  tokenizer.chat_template = {%- set effort_map = {"none": 0.0, "minimal": 0.1, "low": 0.2, "medium": 0.7, "high": 0.9, "xhigh": 0.99, "max": 0.99} -%}
+{%- set role_token = {"user": "<|message_user|>", "assistant": "<|message_mod
+  tokenizer.ggml.clean_spaces = False
+  tokenizer.ggml.mask_token_id = 0
+  general.quantization_version = 2
+  general.file_type = 7
+--- tensor type census (all) ---
+  Q8_0: 31
+  F32: 27
+--- tensors in blk.6 .. blk.17 (looped block) ---
+--- keyword tensors anywhere (mem/gate/router/conv/loop/recurr/expert) ---
+  blk.0.ffn_gate.weight  Q8_0  dims=(2304, 9216)
+  blk.1.ffn_gate.weight  Q8_0  dims=(2304, 9216)
+  blk.2.ffn_gate.weight  Q8_0  dims=(2304, 9216)
+--- first 12 tensor names ---
+  joint_proj.bias  F32  dims=(768,)
+  joint_proj.weight  Q8_0  dims=(5120, 768)
+  markov_ctx_mix.weight  F32  dims=(4,)
+  markov_ctx_norm.weight  F32  dims=(2304,)
+  markov_w1.weight  Q8_0  dims=(256, 200058)
+  markov_w2.bias  F32  dims=(200058,)
+  markov_w2.weight  Q8_0  dims=(256, 200058)
+  mask_embd.weight  Q8_0  dims=(2304, 7)
+  output_norm.weight  F32  dims=(2304,)
+  token_embd_norm.weight  F32  dims=(2304,)
+  blk.0.attn_k.weight  Q8_0  dims=(2304, 1024)
+  blk.0.attn_k_ctx.weight  Q8_0  dims=(2304, 1024)
